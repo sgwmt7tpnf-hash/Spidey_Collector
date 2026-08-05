@@ -1,0 +1,8 @@
+{
+  "name": "Web of Wins",
+  "short_name": "Web of Wins",
+  "description": "Spider-Man trivia, tokens, and collection challenges.",
+  "display": "standalone",
+  "background_color": "#fbf5e9",
+  "theme_color": "#e52c3c"
+}

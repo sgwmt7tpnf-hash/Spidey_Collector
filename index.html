@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Complete Spider-Man trivia challenges, earn tokens, and collect heroes." />
+    <meta name="theme-color" content="#e52c3c" />
+    <link rel="manifest" href="site.webmanifest" />
+    <title>Web of Wins</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="mobile.css" />
+  </head>
+  <body>
+    <div class="page-web"></div>
+    <header class="topbar">
+      <a class="brand" href="#top"><span class="brand-mark">W</span><span>WEB <i>OF</i> WINS</span></a>
+      <nav aria-label="Main navigation">
+        <a class="active" href="#mission">Mission</a>
+        <a href="#spin">Spin</a>
+        <a href="#collection">Collection</a>
+      </nav>
+      <div class="token-badge" aria-label="Token balance"><span>✦</span><strong id="tokenCount">0</strong> tokens</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="mission">
+        <div>
+          <p class="eyebrow">YOUR NEIGHBORHOOD NEEDS YOU</p>
+          <h1>DO GOOD.<br /><em>COLLECT</em> LEGENDS.</h1>
+          <p class="intro">Choose from two heroic missions. Quick missions refresh every 10 minutes; big missions refresh every 20 minutes.</p>
+          <div class="odds"><span><b class="common-dot"></b>Common <strong>70%</strong></span><span><b class="rare-dot"></b>Rare <strong>24%</strong></span><span><b class="super-dot"></b>Super Rare <strong>6%</strong></span></div>
+        </div>
+        <div class="hero-art" aria-label="Decorative web hero illustration">
+          <div class="skyline"></div><div class="hero-spider">⌁</div><div class="hero-ring"></div>
+          <p>THE COLLECTION<br />CHALLENGE</p>
+        </div>
+      </section>
+
+      <section class="missions" aria-label="Available missions">
+        <article class="mission-card mission-quick">
+          <div class="mission-top"><div><p class="eyebrow">QUICK MISSION · 10 MIN</p><h2 id="quickTitle">Loading mission…</h2></div><div class="timer-wrap"><span>NEW MISSION IN</span><strong id="quickCountdown">--:--</strong></div></div>
+          <p id="quickDescription" class="mission-description"></p>
+          <label class="answer-label" for="quickAnswer">YOUR ANSWER</label><input id="quickAnswer" class="answer-input" autocomplete="off" placeholder="Type your answer" />
+          <div class="mission-footer"><span class="reward">REWARD <b>+1</b> <i>✦</i></span><button id="completeQuick" class="btn btn-primary">Submit <span>→</span></button></div>
+        </article>
+        <article class="mission-card mission-legendary">
+          <div class="mission-top"><div><p class="eyebrow">BIG MISSION · 20 MIN</p><h2 id="legendaryTitle">Loading mission…</h2></div><div class="timer-wrap"><span>NEW MISSION IN</span><strong id="legendaryCountdown">--:--</strong></div></div>
+          <p id="legendaryDescription" class="mission-description"></p>
+          <label class="answer-label" for="legendaryAnswer">YOUR ANSWER</label><input id="legendaryAnswer" class="answer-input" autocomplete="off" placeholder="Type your answer" />
+          <div class="mission-footer"><span class="reward">REWARD <b>+2</b> <i>✦</i></span><button id="completeLegendary" class="btn btn-gold">Submit <span>→</span></button></div>
+        </article>
+      </section>
+
+      <section class="spin-section" id="spin">
+        <div class="spin-copy"><p class="eyebrow">TAKE A CHANCE</p><h2>SPIN THE<br /><em>WEB WHEEL</em></h2><p>Every spin costs one token. The web decides who joins your collection.</p><div class="spin-price"><span>✦</span> 1 TOKEN PER SPIN</div><button id="spinButton" class="btn btn-spin">Spin the wheel <span>↻</span></button><p id="spinHint" class="hint">Complete a mission to earn your first token.</p></div>
+        <div class="wheel-stage"><div class="pointer">▼</div><div id="wheel" class="wheel"><div class="wheel-center">✦<small>SPIN</small></div></div><div class="wheel-label label-a">COMMON</div><div class="wheel-label label-b">RARE</div><div class="wheel-label label-c">SUPER<br />RARE</div></div>
+      </section>
+
+      <section class="collection-section" id="collection">
+        <div class="collection-head"><div><p class="eyebrow">YOUR UNIVERSE</p><h2>COLLECTION <span id="collectionTotal">0</span><small>/ 30</small></h2></div><button id="resetButton" class="text-button">Reset progress</button></div>
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="rarity-filter" role="tablist"><button class="filter active" data-filter="all">All <span id="allCount">0</span></button><button class="filter" data-filter="Common">Common <span id="commonCount">0</span></button><button class="filter" data-filter="Rare">Rare <span id="rareCount">0</span></button><button class="filter" data-filter="Super Rare">Super Rare <span id="superCount">0</span></button></div>
+        <div id="collectionGrid" class="collection-grid"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <div id="revealModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="revealName"><div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><p id="revealRarity" class="eyebrow"></p><div id="revealArt" class="card-art"></div><h2 id="revealName"></h2><p id="revealText"></p><button id="keepReward" class="btn btn-primary">Add to collection</button></div></div>
+    <script src="app.js"></script>
+  </body>
+</html>
